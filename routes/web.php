@@ -3,6 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Kasir\MenuController;
+use App\Http\Controllers\Pelanggan\PesananController;
 use App\Http\Controllers\RoleController;
 
 Route::get('/', function () {
@@ -51,4 +52,10 @@ Route::post('/logout', [RoleController::class, 'logout'])
 // FITUR KASIR / ADMIN (hanya role kasir)
 Route::middleware('role:kasir')->prefix('kasir')->name('kasir.')->group(function () {
     Route::resource('menu', MenuController::class)->except('show');
+});
+
+// FITUR PELANGGAN (hanya pelanggan yang sudah mengisi nama dan nomor HP)
+Route::middleware('role:pelanggan')->prefix('pelanggan')->name('pelanggan.')->group(function () {
+    Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
+    Route::get('/pesanan/{order}', [PesananController::class, 'show'])->name('pesanan.show');
 });

@@ -84,6 +84,10 @@ class RoleController extends Controller
 
         return view('menu-pelanggan', [
             'pelanggan' => session('pelanggan'),
+            'menus' => Menu::with('kategori')
+                ->where('is_available', true)
+                ->orderBy('nama_menu')
+                ->get(),
         ]);
     }
 
