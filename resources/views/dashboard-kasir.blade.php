@@ -34,8 +34,8 @@
     <h2>🍜 Mie Djotek</h2>
     <p>Panel Kasir / Admin</p>
     <a href="{{ route('dashboard.kasir') }}" class="active">📊 Dashboard</a>
-    <a href="#" onclick="return false">🧾 Pesanan Masuk</a>
-    <a href="#" onclick="return false">💳 Konfirmasi Pembayaran</a>
+    <a href="{{ route('kasir.pembayaran.index') }}">🧾 Pesanan Masuk</a>
+    <a href="{{ route('kasir.pembayaran.index') }}">💳 Konfirmasi Pembayaran</a>
     <a href="{{ route('kasir.menu.index') }}">🍜 Kelola Menu</a>
 </aside>
 
@@ -54,13 +54,13 @@
     <div class="cards">
         <section class="card">
             <p>Pesanan Masuk</p>
-            <div class="number">—</div>
-            <small>Menunggu integrasi database</small>
+            <div class="number">{{ $pesananMasuk }}</div>
+            <small>Menunggu pembayaran</small>
         </section>
         <section class="card">
             <p>Pembayaran</p>
-            <div class="number">—</div>
-            <small>Menunggu integrasi database</small>
+            <div class="number">{{ $pembayaran }}</div>
+            <small>Pembayaran yang sudah dikonfirmasi</small>
         </section>
         <section class="card">
             <p>Menu Tersedia</p>
@@ -71,7 +71,7 @@
 
     <section class="notice">
         <h3>📌 Informasi Kasir</h3>
-        <p>Halaman login dan dashboard kasir sudah disiapkan. Bagian pesanan, pembayaran, dan pengelolaan menu saat ini masih berupa tampilan awal, belum melakukan perubahan data.</p>
+        <p>Kelola menu, konfirmasi pembayaran pesanan pelanggan, lalu pesanan diteruskan ke dapur melalui menu di sebelah kiri.</p>
     </section>
 </main>
 </body>

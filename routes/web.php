@@ -2,7 +2,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Dapur\PesananController as DapurPesananController;
 use App\Http\Controllers\Kasir\MenuController;
+use App\Http\Controllers\Kasir\PembayaranController;
 use App\Http\Controllers\Pelanggan\PesananController;
 use App\Http\Controllers\RoleController;
 
@@ -52,6 +54,15 @@ Route::post('/logout', [RoleController::class, 'logout'])
 // FITUR KASIR / ADMIN (hanya role kasir)
 Route::middleware('role:kasir')->prefix('kasir')->name('kasir.')->group(function () {
     Route::resource('menu', MenuController::class)->except('show');
+
+    Route::get('/pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
+    Route::post('/pembayaran/{order}', [PembayaranController::class, 'store'])->name('pembayaran.store');
+});
+
+// FITUR PETUGAS DAPUR (hanya role dapur)
+Route::middleware('role:dapur')->prefix('dapur')->name('dapur.')->group(function () {
+    Route::get('/pesanan', [DapurPesananController::class, 'index'])->name('pesanan.index');
+    Route::patch('/pesanan/{order}/status', [DapurPesananController::class, 'update'])->name('pesanan.update');
 });
 
 // FITUR PELANGGAN (hanya pelanggan yang sudah mengisi nama dan nomor HP)

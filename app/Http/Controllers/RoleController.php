@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Menu;
+use App\Models\Order;
+use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -99,6 +101,8 @@ class RoleController extends Controller
 
         return view('dashboard-kasir', [
             'menuTersedia' => Menu::where('is_available', true)->count(),
+            'pesananMasuk' => Order::where('status', Order::STATUS_MENUNGGU_PEMBAYARAN)->count(),
+            'pembayaran' => Payment::count(),
         ]);
     }
 
@@ -108,7 +112,11 @@ class RoleController extends Controller
             return redirect()->route('login.dapur');
         }
 
-        return view('dashboard-dapur');
+        return view('dashboard-dapur', [
+            'pesananBaru' => Order::where('status', Order::STATUS_DIBAYAR)->count(),
+            'sedangDiproses' => Order::where('status', Order::STATUS_DIPROSES)->count(),
+            'pesananSelesai' => Order::where('status', Order::STATUS_SELESAI)->count(),
+        ]);
     }
 
     public function logout(Request $request)

@@ -21,6 +21,7 @@
         .empty { margin-top: 22px; padding: 25px; border: 1px dashed #d8bd94; border-radius: 18px; text-align: center; background: white; }
         button { border: 0; padding: 12px 16px; border-radius: 10px; background: #633b19; color: white; font-weight: bold; cursor: pointer; }
         .icon { font-size: 48px; }
+        .btn { display: inline-block; padding: 12px 16px; border-radius: 10px; background: #ed8b24; color: white; font-weight: bold; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -42,25 +43,25 @@
         <section class="card">
             <div class="icon">🕒</div>
             <p>Pesanan Baru</p>
-            <div class="number">—</div>
+            <div class="number">{{ $pesananBaru }}</div>
         </section>
         <section class="card">
             <div class="icon">🍳</div>
             <p>Sedang Diproses</p>
-            <div class="number">—</div>
+            <div class="number">{{ $sedangDiproses }}</div>
         </section>
         <section class="card">
             <div class="icon">✅</div>
             <p>Pesanan Selesai</p>
-            <div class="number">—</div>
+            <div class="number">{{ $pesananSelesai }}</div>
         </section>
     </div>
 
     <section class="empty">
         <div class="icon">🍜</div>
         <h3>Daftar Pesanan</h3>
-        <p>Belum ada data pesanan yang ditampilkan.</p>
-        <p>Daftar ini akan dihubungkan dengan data pesanan setelah fitur transaksi dibuat.</p>
+        <p>Lihat pesanan yang sudah dibayar dan perbarui statusnya.</p>
+        <p><a class="btn" href="{{ route('dapur.pesanan.index') }}">Buka Daftar Pesanan</a></p>
     </section>
 </main>
 </body>
