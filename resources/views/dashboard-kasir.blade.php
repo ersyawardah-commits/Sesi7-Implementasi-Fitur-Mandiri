@@ -36,7 +36,7 @@
     <a href="{{ route('dashboard.kasir') }}" class="active">📊 Dashboard</a>
     <a href="#" onclick="return false">🧾 Pesanan Masuk</a>
     <a href="#" onclick="return false">💳 Konfirmasi Pembayaran</a>
-    <a href="#" onclick="return false">🍜 Kelola Menu</a>
+    <a href="{{ route('kasir.menu.index') }}">🍜 Kelola Menu</a>
 </aside>
 
 <main>
@@ -64,8 +64,8 @@
         </section>
         <section class="card">
             <p>Menu Tersedia</p>
-            <div class="number">—</div>
-            <small>Menunggu integrasi database</small>
+            <div class="number">{{ $menuTersedia }}</div>
+            <small>Menu aktif yang tampil ke pelanggan</small>
         </section>
     </div>
 
