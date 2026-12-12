@@ -2,6 +2,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Kasir\MenuController;
 use App\Http\Controllers\RoleController;
 
 Route::get('/', function () {
@@ -46,3 +47,8 @@ Route::get('/dapur/dashboard', [RoleController::class, 'dashboardDapur'])
 // LOGOUT STAF
 Route::post('/logout', [RoleController::class, 'logout'])
     ->name('logout');
+
+// FITUR KASIR / ADMIN (hanya role kasir)
+Route::middleware('role:kasir')->prefix('kasir')->name('kasir.')->group(function () {
+    Route::resource('menu', MenuController::class)->except('show');
+});

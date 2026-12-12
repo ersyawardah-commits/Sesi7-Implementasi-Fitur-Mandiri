@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Menu;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -92,7 +93,9 @@ class RoleController extends Controller
             return redirect()->route('login.kasir');
         }
 
-        return view('dashboard-kasir');
+        return view('dashboard-kasir', [
+            'menuTersedia' => Menu::where('is_available', true)->count(),
+        ]);
     }
 
     public function dashboardDapur()
